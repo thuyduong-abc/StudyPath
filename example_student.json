@@ -1,0 +1,18 @@
+{
+  "age": 22,
+  "gender": "Male",
+  "study_hours_per_day": 1.54,
+  "sleep_hours": 6.02,
+  "phone_usage_hours": 2.5,
+  "social_media_hours": 1.44,
+  "youtube_hours": 1.19,
+  "gaming_hours": 5.87,
+  "breaks_per_day": 7,
+  "coffee_intake_mg": 315,
+  "exercise_minutes": 44,
+  "assignments_completed": 15,
+  "attendance_percentage": 50.92,
+  "stress_level": 4,
+  "focus_score": 54,
+  "final_grade": 93.8
+}

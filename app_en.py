@@ -46,10 +46,14 @@ html("""<style>
 [data-testid=stSidebar] button[kind=primary]{background:#315998;color:white}
 [data-testid=stSidebar] button p{font-size:15px;font-weight:500}
 [data-testid=stSidebar] [data-testid=stSidebarCollapseButton] button{color:#fff}
-[data-testid=stMainBlockContainer]{max-width:1150px;padding:3.8rem clamp(1.25rem,4vw,3.5rem) 4rem}
+[data-testid=stMainBlockContainer]{max-width:1250px;padding:1.2rem clamp(1.25rem,4vw,3.5rem) 4rem}
+[data-testid=stMainBlockContainer] [data-testid=stHorizontalBlock]:first-child{margin:0 0 1.2rem auto;max-width:760px}
+[data-testid=stMainBlockContainer] [data-testid=stHorizontalBlock]:first-child button{border-radius:999px;font-weight:600;padding:.55rem 1.15rem;text-align:left;justify-content:flex-start;min-width:150px}
 [data-testid=stMain] [data-testid=stForm]{border-radius:20px;background:white;border:1px solid #dee6ee;padding:24px;color:#182942}
 [data-testid=stMain] button[kind=primary],[data-testid=stMain] button[kind=primaryFormSubmit]{background:#2958a1;border-color:#2958a1;color:white}
 [data-testid=stMain] button{border-radius:10px}
+[data-testid=stMain] [data-testid^="stBaseButton"]{white-space:nowrap}
+[data-testid=stMain] [data-testid="stHorizontalBlock"] button p{white-space:nowrap;font-size:14px;text-align:left;width:100%}
 [data-testid=stMain] [data-testid=stExpander]{background:white;border-radius:14px}
 [data-testid=stMain] [data-testid=stWidgetLabel] p,[data-testid=stMain] summary p,[data-testid=stMain] h3{color:#172c49}
 .sp{font:15px/1.55 'Segoe UI',Arial,sans-serif;color:#182d4a}
@@ -75,7 +79,11 @@ html("""<style>
 .sp .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 2px}
 .sp .box{min-width:0;overflow-wrap:break-word;border:1px solid #e0e6ef;border-radius:18px;background:white;padding:20px;box-shadow:0 3px 7px #30476604}
 .sp .value{font-size:25px;font-weight:700;letter-spacing:-.7px;margin:7px 0 2px;line-height:1.25}
-.sp .heading{font-size:18px;font-weight:700;letter-spacing:-.45px;margin:0 0 5px}
+.sp .heading{font-size:18px;font-weight:700;letter-spacing:-.45px;margin:0 0 0;line-height:1.25}
+[data-testid=stForm] [data-testid=stMarkdownContainer]{margin-bottom:0}
+[data-testid=stForm] [data-testid=stHorizontalBlock]{gap:.65rem;margin-top:0;margin-bottom:.2rem}
+[data-testid=stForm] [data-testid=stVerticalBlock]{gap:.3rem}
+[data-testid=stForm] [data-testid=stWidgetLabel]{margin-bottom:.15rem}
 .sp .between{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
 .sp .chip{display:inline-block;background:#e8f2ed;color:#28644e;font-size:12px;padding:4px 10px;border-radius:20px;font-weight:600}
 .sp .pair{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;margin:14px 0 0}
@@ -89,6 +97,11 @@ html("""<style>
 .sp .fill i{flex:1;height:5px;border-radius:6px}
 .sp .box p{font-size:15px;line-height:1.5;color:inherit;margin:12px 0}
 .sp .row span + div{min-width:0}
+[data-testid=stForm] [data-testid=stMarkdownContainer]{padding:0;margin:0}
+[data-testid=stForm] [data-testid=stMarkdownContainer] .sp{margin:0;padding:0}
+[data-testid=stForm] [data-testid=stHorizontalBlock] [data-testid=stColumn]{min-width:0}
+[data-testid=stForm] [data-testid=stWidgetLabel] p{white-space:normal;line-height:1.35}
+[data-testid=stForm] [data-testid=stNumberInput], [data-testid=stForm] [data-testid=stSelectbox]{width:100%}
 .sp .no-top{margin-top:0}
 .sp .over.steps{margin-bottom:4px;color:#365775}
 .sp .time{white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -102,7 +115,7 @@ html("""<style>
 [data-testid=stMain] [data-testid=stButton] button[kind=secondary]:hover,
 [data-testid=stMain] [data-testid=stDownloadButton] button:hover{background:#e6edf9;border-color:#4478be}
 @media(max-width:1060px){.sp .box{padding:16px}.sp .grid{gap:10px}.sp .value{font-size:22px}}
-@media(max-width:760px){[data-testid=stMainBlockContainer]{padding:3.7rem 1rem 3rem}.sp .grid,.sp .pair{grid-template-columns:1fr;gap:9px}.sp .hero,.sp .box{padding:16px}.hero .copy{width:92%}.art{opacity:.19}.sp .value{font-size:22px}}
+@media(max-width:760px){[data-testid=stMainBlockContainer]{padding:1rem 1rem 3rem}.sp .grid,.sp .pair{grid-template-columns:1fr;gap:9px}.sp .hero,.sp .box{padding:16px}.hero .copy{width:92%}.art{opacity:.19}.sp .value{font-size:22px}}
 </style>""")
 
 # The raw feature IDs and category values must stay exactly as trained.
@@ -176,20 +189,7 @@ HINTS = {
 }
 DEFAULT_HINT = "Track this factor when you next review your routine."
 
-# Translate the original engine's status text only at the presentation boundary.
-# The notebook and its exported tables can continue to use their original keys.
-SHARE = f"{engine.MIN_SHAP_SHARE:.0%}"
-STATUS_EN = {
-    "Loại: không can thiệp được": "Fixed background factor",
-    "Loại: chưa đủ bằng chứng ủng hộ": "Insufficient evidence",
-    "Giữ vững (đã ở lớp cao nhất)": "Already at the highest level",
-    "Không ưu tiên: đang đẩy lên (SHAP >= 0)": "Zero or positive contribution",
-    f"Không ưu tiên: ảnh hưởng quá nhỏ (< {SHARE} tổng |SHAP|)": f"Below {SHARE} of total absolute SHAP",
-    "Không ưu tiên: hết dư địa trong khoảng khả thi": "At the allowed limit",
-    "Không ưu tiên: điểm = 0": "Zero priority score",
-    "Ứng viên": "Candidate",
-    "Ưu tiên cải thiện": "Selected for review",
-}
+# The engine keeps its explainability calculations internal; the UI does not expose SHAP.
 CHECKS_EN = {
     "Only supported direct habits": "Only supported habits change",
     "Evidence-based direction": "Changes follow the direction supported by the data",
@@ -199,7 +199,7 @@ CHECKS_EN = {
     "Sleep cap if changed": "If sleep increases, the new value is at most 9 hours",
     "Model reaches target or higher": "The new prediction reaches or exceeds the target",
 }
-PAGES = ("Overview", "Study profile", "SHAP insights", "My pathway")
+PAGES = ("Overview", "Study profile", "My pathway")
 STATE = st.session_state
 # Streamlit 1.40 uses the older width flag. Newer versions accept width="stretch".
 FULL_WIDTH = ({"width": "stretch"} if "width" in signature(st.button).parameters
@@ -207,8 +207,13 @@ FULL_WIDTH = ({"width": "stretch"} if "width" in signature(st.button).parameters
 
 
 def number(value):
-    """Format time and score values without insignificant trailing zeros."""
+    """Format general numeric values without insignificant trailing zeros."""
     return f"{float(value):.2f}".rstrip("0").rstrip(".")
+
+
+def hour_number(value):
+    """Show every hour-based value consistently in half-hour notation."""
+    return f"{float(value):.1f}"
 
 
 def signed(value):
@@ -287,6 +292,16 @@ def reset_profile(use_example):
 
 def submit_profile():
     # Streamlit commits the entire form before this flag is acted on.
+    # Score bands are converted to their midpoint for the trained model.
+    for field in ("focus_score", "final_grade"):
+        selected = STATE.get("input_" + field)
+        if isinstance(selected, str) and "–" in selected:
+            lower, upper = (int(part) for part in selected.split("–"))
+            STATE["input_" + field] = (lower + upper) / 2
+    # The source dataset uses stress values from 1 to 10. The UI includes 0
+    # for "no stress", which is mapped to the lowest available training value.
+    if STATE.get("input_stress_level") == 0:
+        STATE["input_stress_level"] = 1
     STATE.pending = True
 
 
@@ -305,9 +320,9 @@ def input_error(error):
     return "Check all 16 fields and make sure each value is within the range shown."
 
 
-def analyze(profile, limits, sample):
+def analyze(profile, limits, sample, show_pathway=False):
     try:
-        with st.spinner("Calculating SHAP values and checking possible changes…"):
+        with st.spinner("Analyzing your profile and checking possible changes…"):
             result = engine.analyze_student(profile, limits=limits, max_evals=300)
     except Exception as error:
         LOG.warning("StudyPath analysis failed (%s)", type(error).__name__)
@@ -324,25 +339,34 @@ def analyze(profile, limits, sample):
         return
     STATE.update(
         profile=profile.copy(), limits=limits.copy(), sample=sample,
-        result=result, rev=STATE.rev + 1, page=0,
+        result=result, rev=STATE.rev + 1, page=2 if show_pathway else 0,
     )
 
 
 def sidebar():
     with st.sidebar:
-        html('<div class="brand"><i aria-hidden="true">↗</i>StudyPath</div>')
-        for i, label in enumerate(PAGES):
-            link(i, label, f"nav{i}", i == STATE.page, disabled=i != 1 and "result" not in STATE)
-        mode = "Notebook model" if bundle.get("mode") == "full" else "Demo model"
-        html(
-            f'<div class="sidehint"><b>{mode}</b><br>{escape(str(bundle["model_name"]))}'
-            '<br><br>Your profile stays in this session. You do not need to enter a name or student ID.</div>'
-        )
+        html('<div class="brand"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 4.5C11 4.5 5 7.5 5 14a5.5 5.5 0 0 0 5.5 5.5c6.5 0 9-6 9-15Z"/><path d="M4 21c3-5 6.5-8 12-11"/></svg></i>StudyPath</div>')
         if example:
             st.button("Load sample profile", key="sample_btn", **FULL_WIDTH,
                       on_click=reset_profile, args=(True,))
         st.button("Reset profile", key="reset_btn", **FULL_WIDTH,
                   on_click=reset_profile, args=(False,))
+
+
+def top_navigation():
+    labels = ((0, "Overview"), (1, "Study profile"), (2, "My pathway"))
+    cols = st.columns(3, gap="small")
+    for col, (page, label) in zip(cols, labels):
+        with col:
+            st.button(
+                label,
+                key=f"top_nav_{page}",
+                on_click=go,
+                args=(page,),
+                type="primary" if STATE.page == page else "secondary",
+                disabled=(page != 1 and "result" not in STATE),
+                **FULL_WIDTH,
+            )
 
 
 def profile_field(field):
@@ -357,8 +381,41 @@ def profile_field(field):
         return
     low, high = bundle["input_bounds"][field]
     help_text = f"The training data covers values from {number(low)} to {number(high)}."
-    if field in bundle["integer_features"]:
-        st.number_input(label, int(low), int(high), int(round(value)), 1, key=key, help=help_text)
+    if field in ("focus_score", "final_grade"):
+        # Use ten-point bands (Option B) and pass each selected band's midpoint
+        # to the model, preserving a numeric input while simplifying the form.
+        bands = [f"{start}–{start + 10}" for start in range(0, 100, 10)]
+        current = min(99, max(0, int(float(value))))
+        selected_index = min(9, current // 10)
+        st.selectbox(
+            label + " (select a 10-point range)", bands,
+            index=selected_index, key=key,
+            help="The selected range is represented by its midpoint in the prediction.",
+        )
+    elif field == "stress_level":
+        st.slider(
+            label, min_value=0, max_value=10,
+            value=min(10, max(0, int(round(float(value))))),
+            step=1, key=key,
+            help="0: No stress; Level 1: Very low stress; Level 10: Extremely severe stress",
+        )
+        st.caption("0: No stress; Level 1: Very low stress; Level 10: Extremely severe stress")
+    elif field == "attendance_percentage":
+        # Attendance is displayed and edited as a whole percentage only.
+        st.number_input(
+            label, min_value=int(low), max_value=int(high),
+            value=min(int(high), max(int(low), int(round(float(value))))),
+            step=1, format="%d", key=key, help=help_text,
+        )
+    elif field in bundle["integer_features"]:
+        st.number_input(label, int(low), int(high), int(round(value)), 1,
+                        format="%d", key=key, help=help_text)
+    elif field in ("study_hours_per_day", "sleep_hours", "phone_usage_hours",
+                   "social_media_hours", "youtube_hours", "gaming_hours"):
+        # All hour-based inputs use half-hour increments and one decimal place.
+        initial = min(float(high), max(float(low), round(float(value) * 2) / 2))
+        st.number_input(label, float(low), float(high), initial, 0.5,
+                        format="%.1f", key=key, help=help_text)
     else:
         st.number_input(label, float(low), float(high), float(value), 0.1,
                         format="%.2f", key=key, help=help_text)
@@ -377,41 +434,21 @@ def profile_page():
     with st.form(f"profile_{STATE.rev}"):
         for title, fields in GROUPS.items():
             panel(f'<div class="heading">{title}</div>')
-            columns = st.columns(2)
+            columns = st.columns(2, gap="small")
             for index, field in enumerate(fields):
                 with columns[index % 2]:
                     profile_field(field)
         panel(
             '<div class="heading">Your limits for the plan</div>'
             '<small>Each limit applies to the whole plan, measured from your current routine. '
-            'Choose 0 to keep a habit unchanged. Each 0.1 hour equals 6 minutes.</small>'
+            'Choose 0 to keep a habit unchanged. Each 0.5 hour equals 30 minutes.</small>'
         )
         for field, cap in engine.DIRECT_CAP.items():
-            st.slider(LIMIT_LABELS[field], 0.0, float(cap), float(STATE.limits[field]),
-                      step=0.1, format="%.1f", key="cap_" + field)
+            current_cap = round(float(STATE.limits[field]) * 2) / 2
+            current_cap = min(float(cap), max(0.0, current_cap))
+            st.slider(LIMIT_LABELS[field], 0.0, float(cap), current_cap,
+                      step=0.5, format="%.1f", key="cap_" + field)
         st.form_submit_button("Analyze profile", type="primary", on_click=submit_profile, **FULL_WIDTH)
-
-
-def shap_chart(result, count):
-    values = result["local_shap"].sort_values(key=abs, ascending=False)
-    scale = max(values.abs().max(), 1e-12)
-    rows = []
-    for field, value in values.head(count).items():
-        width = 49 * abs(value) / scale
-        color = "#3167ad" if value >= 0 else "#b45137"
-        left = 50 if value >= 0 else 50 - width
-        rows.append(
-            '<div style="margin-top:14px"><div class="between">'
-            f'<span>{NAMES[field]}</span><b class="mono" style="color:{color}">{escape(signed(value))}</b>'
-            '</div><div class="track" aria-hidden="true">'
-            f'<i style="background:{color};left:{left:.3f}%;width:{width:.3f}%"></i></div></div>'
-        )
-    title = "Top factors in your prediction" if count < len(values) else "How each factor contributes"
-    return (
-        f'<div class="box"><div class="heading">{title}</div>'
-        '<small>Bars to the left lower the model’s estimate. Bars to the right raise it.</small>'
-        + "".join(rows) + "</div>"
-    )
 
 
 def priorities(result):
@@ -419,7 +456,7 @@ def priorities(result):
     for rank, row in enumerate(result["priority"].itertuples(), 1):
         field = row.Factor
         if field in engine.DIRECT_CAP:
-            detail = f"{row.Direction} · currently {number(row.Current)} h/day"
+            detail = f"{row.Direction}: currently {hour_number(row.Current)} h/day"
             if STATE.limits[field] == 0:
                 detail = "Locked in your study profile"
         else:
@@ -434,7 +471,7 @@ def priorities(result):
         empty = "No factors meet the priority criteria for this profile."
     return (
         '<div class="box"><div class="heading">Your priorities</div>'
-        '<small>Ranked by SHAP contribution and how much control you have over each factor.</small>'
+        '<small>Ranked by estimated contribution and how much control you have over each factor.</small>'
         + ("".join(rows) or f"<p>{empty}</p>") + "</div>"
     )
 
@@ -466,53 +503,20 @@ def overview_page(result, source):
         f'<div class="value" style="color:#2b5399">{escape(future)}</div><small>{description}</small></div>'
         '<div class="box" style="background:#fff5df"><small>Priority factors</small>'
         f'<div class="value">{len(result["priority"])}</div><small>{habit_count}</small></div></div>'
-        f'<div class="pair">{shap_chart(result, 4)}{priorities(result)}</div>'
     )
+    panel(priorities(result))
     edit, path = st.columns(2)
     with edit:
         link(1, "Edit study profile", "edit")
     with path:
-        link(3, "View my pathway →", "see", True)
+        link(2, "View my pathway →", "see", True)
     cards = []
     for field, color in zip(engine.DIRECT_CAP, ("#e8f3ea", "#efedfa", "#fbefdf")):
         cards.append(
             f'<div class="box" style="background:{color}">{NAMES[field]}'
-            f'<div class="value">{number(STATE.profile[field])} <small>h/day</small></div></div>'
+            f'<div class="value">{hour_number(STATE.profile[field])} <small>h/day</small></div></div>'
         )
     panel('<div class="heading">Current habits</div><div class="grid">' + "".join(cards) + "</div>")
-
-
-def ranking_table(result):
-    table = result["priority_all"][["Factor", "Local_SHAP", "Weight", "Score", "Status"]].copy()
-    table["Factor"] = table["Factor"].map(NAMES)
-    table["Status"] = table["Status"].map(STATUS_EN).fillna("Outside the current criteria")
-    return table.rename(columns={"Local_SHAP": "SHAP value", "Score": "Priority score"}).round(5)
-
-
-def insights_page(result, source):
-    hero(source, "What shapes your prediction?",
-         f"Your predicted level is {result['prediction']}. SHAP shows how each input moves the "
-         "model’s estimate away from its starting point.")
-    note(
-        f"The model starts at {result['base']:.3f} for the reference group. "
-        f"Your inputs contribute {signed(result['local_shap'].sum())} in total, giving an expected "
-        f"level of {result['expected_level']:.3f} on a scale from 0 (Very Low) to 4 (Very High). "
-        "Values are rounded."
-    )
-    panel(shap_chart(result, len(NAMES)))
-    panel(priorities(result))
-    with st.expander("How are priorities ranked?"):
-        st.write(
-            f"A factor qualifies when its SHAP value is negative and accounts for at least {SHARE} "
-            "of the sum of absolute SHAP values. The data must support a direction for change, "
-            "and the factor must have room to move in that direction."
-        )
-        st.write(
-            "The priority score is the absolute SHAP value multiplied by the actionability weight. "
-            "The model ranks factors before applying your personal limits to the plan."
-        )
-        st.dataframe(ranking_table(result), hide_index=True, **FULL_WIDTH)
-    link(3, "View my pathway →", "shap_plan", True)
 
 
 def tips(title, fields):
@@ -531,20 +535,6 @@ def audit_table(result):
     return checks
 
 
-def plan_csv(route):
-    # Only export the plan. Keep the profile, model metadata and raw engine text out of the file.
-    plan = route["plan"]
-    fields = plan["Factor"]
-    data = pd.DataFrame({"Habit": fields.map(NAMES)})
-    data["Current (hours/day)"] = plan["Current"].astype(float)
-    for k in range(1, engine.N_STAGES + 1):
-        data[f"Stage {k} (hours/day)"] = fields.map(route["stages"].iloc[:, k]).astype(float)
-    data["Target (hours/day)"] = plan["Suggested"].astype(float)
-    data["Total change (hours/day)"] = plan["Change"].astype(float)
-    data["Suggested action"] = fields.map(HINTS).fillna(DEFAULT_HINT)
-    return data.round(6).to_csv(index=False).encode("utf-8-sig")
-
-
 def stage_cards(route):
     stages = route["stages"]
     cards = []
@@ -559,13 +549,13 @@ def stage_cards(route):
             reference = "today’s routine" if k == 1 else f"stage {k - 1}"
             change = f"{delta:+d} min from {reference}" if delta else "Keep this habit unchanged"
             body.append(
-                f'<p><b>{NAMES[field]}</b><br><span class="time">{number(before)} → {number(after)} h/day</span>'
+                f'<p><b>{NAMES[field]}</b><br><span class="time">{hour_number(before)} → {hour_number(after)} h/day</span>'
                 f'<br><small>{change}</small></p>'
             )
         cards.append(
             f'<div class="box" style="background:{color}"><div class="over steps">Stage {k}</div>'
             f'<div class="heading">{title}</div>{"".join(body)}'
-            f'<span class="chip">Predicted level · {escape(str(stages.iloc[-1, k]))}</span></div>'
+            f'<span class="chip">Predicted level: {escape(str(stages.iloc[-1, k]))}</span></div>'
         )
     panel('<div class="grid no-top">' + "".join(cards) + "</div>")
 
@@ -582,8 +572,6 @@ def pathway_page(result, source):
         tips("How to put your plan into practice", route["plan"]["Factor"])
         with st.expander("How the plan was checked"):
             st.dataframe(audit_table(result), hide_index=True, **FULL_WIDTH)
-        st.download_button("Download plan (CSV)", plan_csv(route), "StudyPath_plan.csv", "text/csv",
-                           key="download_plan")
     elif target:
         hero(source, "Your improvement pathway", f"Current level · {current}   →   Next level · {target}")
         if all(limit == 0 for limit in STATE.limits.values()):
@@ -630,19 +618,18 @@ if STATE.get("model_id") != model_id:
 if STATE.pop("pending", False):
     values = {f: STATE["input_" + f] for f in bundle["features"]}
     limits = {f: STATE["cap_" + f] for f in engine.DIRECT_CAP}
-    analyze(values, limits, values == example)
+    analyze(values, limits, values == example, show_pathway=True)
 elif "result" not in STATE and STATE.page != 1:
     analyze(STATE.profile, STATE.limits, STATE.sample)
 
 sidebar()
+top_navigation()
 if STATE.page == 1:
     profile_page()
 else:
     source = "Sample profile" if STATE.sample else "Your profile"
     if STATE.page == 0:
         overview_page(STATE.result, source)
-    elif STATE.page == 2:
-        insights_page(STATE.result, source)
     else:
         pathway_page(STATE.result, source)
     panel(

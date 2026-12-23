@@ -1,4 +1,4 @@
-"""StudyPath in English. Run with python -m streamlit run app_en.py.
+"""StudyPath in English. Run with python -m streamlit run app_en_updated_20261223_v3.py.
 
 This file handles display, navigation and CSV formatting. The same engine.py
 and model artifacts are shared with the original notebook and Vietnamese app.
@@ -53,6 +53,47 @@ html("""<style>
 [data-testid=stMain] button[kind=primary],[data-testid=stMain] button[kind=primaryFormSubmit]{background:#2958a1;border-color:#2958a1;color:white}
 [data-testid=stMain] button{border-radius:10px}
 [data-testid=stMain] [data-testid^="stBaseButton"]{white-space:nowrap}
+[data-testid=stMain] [data-testid="stTextInput"] input{font-variant-numeric:tabular-nums}
+[data-testid=stMain] button[kind="secondary"] p{font-size:17px;font-weight:700}
+[data-testid=stMain] [data-testid="stHorizontalBlock"]:has([data-testid="stTextInput"]){
+  align-items:end!important;flex-wrap:nowrap!important;gap:.35rem!important;
+}
+[data-testid=stMain] [data-testid="stHorizontalBlock"]:has([data-testid="stTextInput"])>[data-testid="stColumn"]{
+  min-width:0!important;flex-shrink:1!important;
+}
+[data-testid=stMain] [data-testid="stHorizontalBlock"]:has([data-testid="stTextInput"]) [data-testid="stTextInput"]{
+  width:100%!important;max-width:260px!important;
+}
+[data-testid=stMain] [data-testid="stHorizontalBlock"]:has([data-testid="stTextInput"]) [data-testid="stTextInput"] input{
+  min-width:0!important;width:100%!important;height:42px!important;
+}
+[data-testid=stMain] [data-testid="stHorizontalBlock"]:has([data-testid="stTextInput"]) [data-testid="stWidgetLabel"]{
+  width:100%!important;max-width:260px!important;display:flex!important;
+  align-items:center!important;justify-content:space-between!important;gap:6px!important;
+}
+[data-testid=stMain] [data-testid="stHorizontalBlock"]:has([data-testid="stTextInput"]) [data-testid="stWidgetLabel"] [data-testid="stTooltipIcon"]{
+  margin-left:auto!important;flex:0 0 auto!important;
+}
+[data-testid=stMain] [data-testid="stSelectbox"] [data-testid="stWidgetLabel"]{
+  width:100%!important;display:flex!important;align-items:center!important;
+  justify-content:space-between!important;gap:6px!important;
+}
+[data-testid=stMain] [data-testid="stSelectbox"] [data-testid="stWidgetLabel"] [data-testid="stTooltipIcon"]{
+  margin-left:auto!important;flex:0 0 auto!important;
+}
+[data-testid=stMain] [data-testid="stSelectbox"] [data-baseweb="select"]{
+  width:100%!important;
+}
+[data-testid=stMain] [data-testid="stSelectbox"] [data-testid="stWidgetLabel"] p{
+  white-space:nowrap!important;line-height:1.25!important;
+}
+[data-testid=stMain] [data-testid="stHorizontalBlock"]:has([data-testid="stTextInput"]) [data-testid="stButton"] button{
+  min-width:42px!important;width:100%!important;height:42px!important;padding:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+}
+[data-testid=stMain] [data-testid="stHorizontalBlock"]:has([data-testid="stTextInput"]) [data-testid="stButton"] p{
+  margin:0!important;white-space:nowrap!important;font-size:19px!important;line-height:1!important;
+}
 [data-testid=stMain] [data-testid="stHorizontalBlock"] button p{white-space:nowrap;font-size:14px;text-align:left;width:100%}
 [data-testid=stMain] [data-testid=stExpander]{background:white;border-radius:14px}
 [data-testid=stMain] [data-testid=stWidgetLabel] p,[data-testid=stMain] summary p,[data-testid=stMain] h3{color:#172c49}
@@ -80,10 +121,10 @@ html("""<style>
 .sp .box{min-width:0;overflow-wrap:break-word;border:1px solid #e0e6ef;border-radius:18px;background:white;padding:20px;box-shadow:0 3px 7px #30476604}
 .sp .value{font-size:25px;font-weight:700;letter-spacing:-.7px;margin:7px 0 2px;line-height:1.25}
 .sp .heading{font-size:18px;font-weight:700;letter-spacing:-.45px;margin:0 0 0;line-height:1.25}
-[data-testid=stForm] [data-testid=stMarkdownContainer]{margin-bottom:0}
-[data-testid=stForm] [data-testid=stHorizontalBlock]{gap:.65rem;margin-top:0;margin-bottom:.2rem}
-[data-testid=stForm] [data-testid=stVerticalBlock]{gap:.3rem}
-[data-testid=stForm] [data-testid=stWidgetLabel]{margin-bottom:.15rem}
+[data-testid=stMain] [data-testid=stMarkdownContainer]{margin-bottom:0}
+[data-testid=stMain] [data-testid=stHorizontalBlock]{gap:.45rem;margin-top:0;margin-bottom:.2rem}
+[data-testid=stMain] [data-testid=stVerticalBlock]{gap:.3rem}
+[data-testid=stMain] [data-testid=stWidgetLabel]{margin-bottom:.15rem}
 .sp .between{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
 .sp .chip{display:inline-block;background:#e8f2ed;color:#28644e;font-size:12px;padding:4px 10px;border-radius:20px;font-weight:600}
 .sp .pair{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;margin:14px 0 0}
@@ -97,11 +138,11 @@ html("""<style>
 .sp .fill i{flex:1;height:5px;border-radius:6px}
 .sp .box p{font-size:15px;line-height:1.5;color:inherit;margin:12px 0}
 .sp .row span + div{min-width:0}
-[data-testid=stForm] [data-testid=stMarkdownContainer]{padding:0;margin:0}
-[data-testid=stForm] [data-testid=stMarkdownContainer] .sp{margin:0;padding:0}
-[data-testid=stForm] [data-testid=stHorizontalBlock] [data-testid=stColumn]{min-width:0}
-[data-testid=stForm] [data-testid=stWidgetLabel] p{white-space:normal;line-height:1.35}
-[data-testid=stForm] [data-testid=stNumberInput], [data-testid=stForm] [data-testid=stSelectbox]{width:100%}
+[data-testid=stMain] [data-testid=stMarkdownContainer]{padding:0;margin:0}
+[data-testid=stMain] [data-testid=stMarkdownContainer] .sp{margin:0;padding:0}
+[data-testid=stMain] [data-testid=stHorizontalBlock] [data-testid=stColumn]{min-width:0}
+[data-testid=stMain] [data-testid=stWidgetLabel] p{white-space:normal;line-height:1.35}
+[data-testid=stMain] [data-testid=stTextInput], [data-testid=stMain] [data-testid=stSelectbox]{width:100%}
 .sp .no-top{margin-top:0}
 .sp .over.steps{margin-bottom:4px;color:#365775}
 .sp .time{white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -116,6 +157,41 @@ html("""<style>
 [data-testid=stMain] [data-testid=stDownloadButton] button:hover{background:#e6edf9;border-color:#4478be}
 @media(max-width:1060px){.sp .box{padding:16px}.sp .grid{gap:10px}.sp .value{font-size:22px}}
 @media(max-width:760px){[data-testid=stMainBlockContainer]{padding:1rem 1rem 3rem}.sp .grid,.sp .pair{grid-template-columns:1fr;gap:9px}.sp .hero,.sp .box{padding:16px}.hero .copy{width:92%}.art{opacity:.19}.sp .value{font-size:22px}}
+
+/* Keep profile field labels on one line; place help icons outside the text width. */
+[data-testid="stMain"] [data-testid="stWidgetLabel"]{
+  position:relative!important;
+  width:100%!important;
+  min-width:0!important;
+  overflow:visible!important;
+}
+[data-testid="stMain"] [data-testid="stWidgetLabel"] p{
+  display:block!important;
+  width:max-content!important;
+  max-width:none!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  font-size:11px!important;
+  line-height:1.2!important;
+  padding-right:0!important;
+}
+[data-testid="stMain"] [data-testid="stWidgetLabel"] [data-testid="stTooltipIcon"]{
+  position:absolute!important;
+  left:auto!important;
+  right:-23px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  margin:0!important;
+  flex:none!important;
+}
+[data-testid="stMain"] [data-testid="stSelectbox"] [data-testid="stWidgetLabel"]{
+  justify-content:flex-start!important;
+  padding-right:24px!important;
+}
+[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has([data-testid="stTextInput"]) [data-testid="stWidgetLabel"]{
+  justify-content:flex-start!important;
+  padding-right:24px!important;
+}
 </style>""")
 
 # The raw feature IDs and category values must stay exactly as trained.
@@ -159,7 +235,7 @@ UNITS = {
     "breaks_per_day": "per day",
     "coffee_intake_mg": "mg/day",
     "exercise_minutes": "minutes/day",
-    "stress_level": "1–10",
+    "stress_level": "0–10",
     "phone_usage_hours": "hours/day",
     "social_media_hours": "hours/day",
     "youtube_hours": "hours/day",
@@ -291,18 +367,46 @@ def reset_profile(use_example):
 
 
 def submit_profile():
-    # Streamlit commits the entire form before this flag is acted on.
-    # Score bands are converted to their midpoint for the trained model.
-    for field in ("focus_score", "final_grade"):
-        selected = STATE.get("input_" + field)
-        if isinstance(selected, str) and "–" in selected:
+    # Read manually editable numeric strings and convert score bands for the model.
+    values = {}
+    for field in bundle["features"]:
+        key = "input_" + field
+        selected = STATE.get(key, STATE.profile[field])
+        if field in ("focus_score", "final_grade") and isinstance(selected, str) and "–" in selected:
             lower, upper = (int(part) for part in selected.split("–"))
-            STATE["input_" + field] = (lower + upper) / 2
-    # The source dataset uses stress values from 1 to 10. The UI includes 0
-    # for "no stress", which is mapped to the lowest available training value.
-    if STATE.get("input_stress_level") == 0:
-        STATE["input_stress_level"] = 1
+            values[field] = (lower + upper) / 2
+        elif field == "gender":
+            values[field] = selected
+        elif field == "stress_level":
+            numeric = int(selected)
+            if not 1 <= numeric <= 10:
+                st.error("Stress level must be between 1 and 10.")
+                return False
+            values[field] = numeric
+        else:
+            try:
+                numeric = float(str(selected).strip().replace(",", "."))
+            except (TypeError, ValueError):
+                st.error(f"Enter a valid number for {NAMES[field].lower()}.")
+                return False
+            low, high = bundle["input_bounds"][field]
+            if not float(low) <= numeric <= float(high):
+                st.error(f"Enter a value between {number(low)} and {number(high)} for {NAMES[field].lower()}.")
+                return False
+            if field == "attendance_percentage" or field in bundle["integer_features"]:
+                if not numeric.is_integer():
+                    st.error(f"{NAMES[field]} must be a whole number.")
+                    return False
+                numeric = int(numeric)
+            elif field in ("study_hours_per_day", "sleep_hours", "phone_usage_hours",
+                           "social_media_hours", "youtube_hours", "gaming_hours"):
+                if abs(numeric * 2 - round(numeric * 2)) > 1e-8:
+                    st.error(f"{NAMES[field]} must use 0.5-hour increments (for example, 1.0 or 1.5).")
+                    return False
+            values[field] = numeric
+    STATE.submitted_profile = values
     STATE.pending = True
+    return True
 
 
 def input_error(error):
@@ -369,56 +473,83 @@ def top_navigation():
             )
 
 
+def _numeric_step(field):
+    if field in ("study_hours_per_day", "sleep_hours", "phone_usage_hours",
+                 "social_media_hours", "youtube_hours", "gaming_hours"):
+        return 0.5
+    if field == "attendance_percentage" or field in bundle["integer_features"]:
+        return 1
+    return 0.1
+
+
+def _format_input(field, value):
+    if field in ("study_hours_per_day", "sleep_hours", "phone_usage_hours",
+                 "social_media_hours", "youtube_hours", "gaming_hours"):
+        return f"{float(value):.1f}"
+    if field == "attendance_percentage" or field in bundle["integer_features"]:
+        return str(int(round(float(value))))
+    return f"{float(value):.2f}".rstrip("0").rstrip(".")
+
+
+def _bump_input(field, direction):
+    key = "input_" + field
+    low, high = bundle["input_bounds"][field]
+    step = _numeric_step(field)
+    try:
+        current = float(STATE.get(key, STATE.profile[field]))
+    except (TypeError, ValueError):
+        current = float(STATE.profile[field])
+    updated = min(float(high), max(float(low), current + direction * step))
+    if step == 1:
+        updated = round(updated)
+    else:
+        updated = round(updated / step) * step
+    STATE[key] = _format_input(field, updated)
+
+
 def profile_field(field):
     value = STATE.profile[field]
     label = NAMES[field]
-    if field in UNITS:
+    if field == "stress_level":
+        label = "Stress level (1–10)"
+    elif field in ("focus_score", "final_grade"):
+        label += " (out of 100)"
+    elif field in UNITS:
         label += f" ({UNITS[field]})"
     key = "input_" + field
     if field == "gender":
         choices = list(bundle["gender_categories"])
-        st.selectbox(label, choices, index=choices.index(value), key=key)
+        STATE.setdefault(key, value)
+        st.selectbox(label, choices, index=choices.index(STATE[key]), key=key)
         return
     low, high = bundle["input_bounds"][field]
     help_text = f"The training data covers values from {number(low)} to {number(high)}."
     if field in ("focus_score", "final_grade"):
-        # Use ten-point bands (Option B) and pass each selected band's midpoint
-        # to the model, preserving a numeric input while simplifying the form.
         bands = [f"{start}–{start + 10}" for start in range(0, 100, 10)]
         current = min(99, max(0, int(float(value))))
-        selected_index = min(9, current // 10)
+        STATE.setdefault(key, f"{(current // 10) * 10}–{(current // 10) * 10 + 10}")
         st.selectbox(
-            label + " (select a 10-point range)", bands,
-            index=selected_index, key=key,
-            help="The selected range is represented by its midpoint in the prediction.",
+            label, bands, key=key,
+            help="Select a 10-point range. Its midpoint is used in the prediction.",
         )
     elif field == "stress_level":
+        STATE[key] = min(10, max(1, int(round(float(STATE.get(key, value))))))
         st.slider(
-            label, min_value=0, max_value=10,
-            value=min(10, max(0, int(round(float(value))))),
-            step=1, key=key,
-            help="0: No stress; Level 1: Very low stress; Level 10: Extremely severe stress",
+            label, min_value=1, max_value=10, step=1, key=key,
+            help="Level 1: Very low stress; Level 10: Extremely severe stress",
         )
-        st.caption("0: No stress; Level 1: Very low stress; Level 10: Extremely severe stress")
-    elif field == "attendance_percentage":
-        # Attendance is displayed and edited as a whole percentage only.
-        st.number_input(
-            label, min_value=int(low), max_value=int(high),
-            value=min(int(high), max(int(low), int(round(float(value))))),
-            step=1, format="%d", key=key, help=help_text,
-        )
-    elif field in bundle["integer_features"]:
-        st.number_input(label, int(low), int(high), int(round(value)), 1,
-                        format="%d", key=key, help=help_text)
-    elif field in ("study_hours_per_day", "sleep_hours", "phone_usage_hours",
-                   "social_media_hours", "youtube_hours", "gaming_hours"):
-        # All hour-based inputs use half-hour increments and one decimal place.
-        initial = min(float(high), max(float(low), round(float(value) * 2) / 2))
-        st.number_input(label, float(low), float(high), initial, 0.5,
-                        format="%.1f", key=key, help=help_text)
     else:
-        st.number_input(label, float(low), float(high), float(value), 0.1,
-                        format="%.2f", key=key, help=help_text)
+        STATE.setdefault(key, _format_input(field, value))
+        step = _numeric_step(field)
+        controls = st.columns([0.85, 4.3, 0.85], gap="small", vertical_alignment="bottom")
+        with controls[0]:
+            st.button("−", key=f"dec_{field}", on_click=_bump_input,
+                      args=(field, -1), help=f"Decrease {NAMES[field]}", **FULL_WIDTH)
+        with controls[1]:
+            st.text_input(label, key=key, help=help_text, placeholder="Enter a value")
+        with controls[2]:
+            st.button("+", key=f"inc_{field}", on_click=_bump_input,
+                      args=(field, 1), help=f"Increase {NAMES[field]}", **FULL_WIDTH)
 
 
 def profile_page():
@@ -431,24 +562,25 @@ def profile_page():
     else:
         intro = "The starting values come from the training data. Replace them with your own."
     note(intro + " If you do not know your final grade or focus score, treat this as a practice run.")
-    with st.form(f"profile_{STATE.rev}"):
-        for title, fields in GROUPS.items():
-            panel(f'<div class="heading">{title}</div>')
-            columns = st.columns(2, gap="small")
-            for index, field in enumerate(fields):
-                with columns[index % 2]:
-                    profile_field(field)
-        panel(
-            '<div class="heading">Your limits for the plan</div>'
-            '<small>Each limit applies to the whole plan, measured from your current routine. '
-            'Choose 0 to keep a habit unchanged. Each 0.5 hour equals 30 minutes.</small>'
-        )
-        for field, cap in engine.DIRECT_CAP.items():
-            current_cap = round(float(STATE.limits[field]) * 2) / 2
-            current_cap = min(float(cap), max(0.0, current_cap))
-            st.slider(LIMIT_LABELS[field], 0.0, float(cap), current_cap,
-                      step=0.5, format="%.1f", key="cap_" + field)
-        st.form_submit_button("Analyze profile", type="primary", on_click=submit_profile, **FULL_WIDTH)
+    for title, fields in GROUPS.items():
+        panel(f'<div class="heading">{title}</div>')
+        columns = st.columns(2, gap="small")
+        for index, field in enumerate(fields):
+            with columns[index % 2]:
+                profile_field(field)
+    panel(
+        '<div class="heading">Your limits for the plan</div>'
+        '<small>Each limit applies to the whole plan, measured from your current routine. '
+        'Choose 0 to keep a habit unchanged. Each 0.5 hour equals 30 minutes.</small>'
+    )
+    for field, cap in engine.DIRECT_CAP.items():
+        current_cap = round(float(STATE.limits[field]) * 2) / 2
+        current_cap = min(float(cap), max(0.0, current_cap))
+        st.slider(LIMIT_LABELS[field], 0.0, float(cap), current_cap,
+                  step=0.5, format="%.1f", key="cap_" + field)
+    if st.button("Analyze profile", type="primary", **FULL_WIDTH):
+        if submit_profile():
+            st.rerun()
 
 
 def priorities(result):
@@ -560,6 +692,41 @@ def stage_cards(route):
     panel('<div class="grid no-top">' + "".join(cards) + "</div>")
 
 
+def overall_changes(route):
+    """Show only the actual habit changes returned by the pathway calculation."""
+    plan = route.get("plan")
+    stages = route.get("stages")
+    heading = '<div class="heading">Overall changes</div>'
+
+    changes = []
+    if plan is not None and stages is not None and not plan.empty:
+        for field in plan["Factor"]:
+            before = float(stages.loc[field].iloc[0])
+            after = float(stages.loc[field].iloc[-1])
+            delta = after - before
+            if abs(delta) < 1e-8:
+                continue
+            if field in ("study_hours_per_day", "sleep_hours", "phone_usage_hours"):
+                minutes = round(delta * 60)
+                changes.append(
+                    f'<li><b>{escape(NAMES[field])}:</b> '
+                    f'{hour_number(before)} h/day → {hour_number(after)} h/day '
+                    f'({minutes:+d} min/day)</li>'
+                )
+            else:
+                changes.append(
+                    f'<li><b>{escape(NAMES.get(field, field))}:</b> '
+                    f'{number(before)} → {number(after)}</li>'
+                )
+
+    if changes:
+        body = '<ul>' + ''.join(changes) + '</ul>'
+    else:
+        body = '<p>No habit changes are recommended within your current limits.</p>'
+
+    panel('<div class="box">' + heading + body + '</div>')
+
+
 def pathway_page(result, source):
     route = result["pathway"]
     current = result["prediction"]
@@ -567,6 +734,7 @@ def pathway_page(result, source):
     if route["feasible"]:
         hero(source, "Your improvement pathway",
              f"The model predicts a shift from {current} to {route['new_class']} with the changes below.")
+        overall_changes(route)
         stage_cards(route)
         panel('<small>The three stages show gradual changes to your routine. Each stage can take as long as you need.</small>')
         tips("How to put your plan into practice", route["plan"]["Factor"])
@@ -574,6 +742,10 @@ def pathway_page(result, source):
             st.dataframe(audit_table(result), hide_index=True, **FULL_WIDTH)
     elif target:
         hero(source, "Your improvement pathway", f"Current level · {current}   →   Next level · {target}")
+        panel(
+            '<div class="box"><div class="heading">Overall changes</div>'
+            '<p>No habit changes are recommended within your current limits.</p></div>'
+        )
         if all(limit == 0 for limit in STATE.limits.values()):
             note("All three habits are locked. To explore a new scenario, allow a change to at least one habit in your study profile.")
         else:
@@ -581,6 +753,10 @@ def pathway_page(result, source):
                  "You can keep your limits and check again when your routine changes.")
     else:
         hero(source, "Keep your routine going", f"Your current prediction is {current}, the highest level in the study dataset.")
+        panel(
+            '<div class="box"><div class="heading">Overall changes</div>'
+            '<p>No habit changes are recommended within your current limits.</p></div>'
+        )
         note("Keep the habits that work well for you. You can check in again whenever your routine changes.")
     if not route["indirect_goals"].empty:
         tips("Other goals to track", route["indirect_goals"]["Factor"])
@@ -616,7 +792,7 @@ if STATE.get("model_id") != model_id:
     reset_profile(bool(example))
 
 if STATE.pop("pending", False):
-    values = {f: STATE["input_" + f] for f in bundle["features"]}
+    values = STATE.pop("submitted_profile")
     limits = {f: STATE["cap_" + f] for f in engine.DIRECT_CAP}
     analyze(values, limits, values == example, show_pathway=True)
 elif "result" not in STATE and STATE.page != 1:
